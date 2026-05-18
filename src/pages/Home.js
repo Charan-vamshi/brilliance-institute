@@ -4,56 +4,59 @@ import { Link } from 'react-router-dom';
 
 function Home() {
   const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: 'easeOut' }
+    }
   };
 
   const staggerContainer = {
-    animate: {
+    visible: {
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.15
       }
     }
   };
 
   return (
     <>
-      {/* Hero Section */}
+      {/* HERO SECTION */}
       <section className="hero" id="home">
+        <div className="hero-overlay"></div>
+
         <div className="hero-content">
           <motion.div
-            initial={{ opacity: 0, y: 60 }}
+            initial={{ opacity: 0, y: 70 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.9 }}
           >
+            <p className="hero-tag">Trusted Coaching Institute in Bangalore</p>
+
             <h1 className="hero-title">
               Transform Your Future with
               <span className="highlight"> Excellence</span>
             </h1>
-          </motion.div>
 
-          <motion.p
-            className="hero-subtitle"
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            Premier coaching institute in Bangalore for JEE, NEET & Board Exams
-            <br />Personalized attention • Expert faculty • Proven results
-          </motion.p>
+            <p className="hero-subtitle">
+              Premier coaching for JEE, NEET & Board Exams with
+              personalized mentoring, expert faculty, and proven results.
+            </p>
 
-          <motion.div
-            className="hero-buttons"
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            <Link to="/contact" className="btn-primary">Start Your Journey</Link>
-            <Link to="/courses" className="btn-secondary">Explore Courses</Link>
+            <div className="hero-buttons">
+              <Link to="/contact" className="btn-primary">
+                Start Your Journey
+              </Link>
+
+              <Link to="/courses" className="btn-secondary">
+                Explore Courses
+              </Link>
+            </div>
           </motion.div>
         </div>
 
+        {/* Floating Decorations */}
         <div className="hero-decoration">
           <div className="decoration-circle circle-1"></div>
           <div className="decoration-circle circle-2"></div>
@@ -61,96 +64,133 @@ function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <motion.section 
+      {/* STATS SECTION */}
+      <motion.section
         className="stats"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
         variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
       >
-        <motion.div className="stat-card" variants={fadeInUp}>
-          <div className="stat-number">5000+</div>
-          <div className="stat-label">Students Taught</div>
-        </motion.div>
-        <motion.div className="stat-card" variants={fadeInUp}>
-          <div className="stat-number">98%</div>
-          <div className="stat-label">Success Rate</div>
-        </motion.div>
-        <motion.div className="stat-card" variants={fadeInUp}>
-          <div className="stat-number">15+</div>
-          <div className="stat-label">Years Experience</div>
-        </motion.div>
-        <motion.div className="stat-card" variants={fadeInUp}>
-          <div className="stat-number">50+</div>
-          <div className="stat-label">Expert Faculty</div>
-        </motion.div>
+        {[
+          { number: '5000+', label: 'Students Taught' },
+          { number: '98%', label: 'Success Rate' },
+          { number: '15+', label: 'Years Experience' },
+          { number: '50+', label: 'Expert Faculty' }
+        ].map((stat, index) => (
+          <motion.div
+            className="stat-card"
+            key={index}
+            variants={fadeInUp}
+            whileHover={{ scale: 1.05 }}
+          >
+            <h2 className="stat-number">{stat.number}</h2>
+            <p className="stat-label">{stat.label}</p>
+          </motion.div>
+        ))}
       </motion.section>
 
-      {/* Featured Courses Preview */}
+      {/* COURSES SECTION */}
       <section className="courses-preview">
         <motion.div
+          className="section-header"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
         >
           <h2 className="section-title">Our Popular Courses</h2>
-          <p className="section-subtitle">Comprehensive programs designed for your success</p>
+
+          <p className="section-subtitle">
+            Comprehensive programs designed for academic excellence and
+            competitive success.
+          </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className="courses-grid"
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
           variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
         >
-          <motion.div className="course-card" variants={fadeInUp} whileHover={{ y: -10 }}>
-            <div className="course-icon">🎯</div>
-            <h3>JEE Main & Advanced</h3>
-            <p>Complete preparation for IIT and NIT entrance exams with expert guidance</p>
-            <ul className="course-features">
-              <li>2-year integrated program</li>
-              <li>Regular mock tests</li>
-              <li>Doubt clearing sessions</li>
-            </ul>
-            <Link to="/courses" className="course-link">Learn More →</Link>
-          </motion.div>
+          {[
+            {
+              icon: '🎯',
+              title: 'JEE Main & Advanced',
+              desc:
+                'Complete preparation for IIT and NIT entrance exams with expert guidance.',
+              features: [
+                '2-year integrated program',
+                'Regular mock tests',
+                'Doubt clearing sessions'
+              ]
+            },
+            {
+              icon: '🏥',
+              title: 'NEET Preparation',
+              desc:
+                'Comprehensive medical entrance coaching with biology emphasis.',
+              features: [
+                'Biology & Chemistry focus',
+                'Regular assessments',
+                'Previous year analysis'
+              ],
+              featured: true
+            },
+            {
+              icon: '📚',
+              title: 'Board Exams (10th & 12th)',
+              desc:
+                'Board exam preparation with concept clarity and structured practice.',
+              features: [
+                'CBSE & State boards',
+                'All subjects covered',
+                'Regular tests & feedback'
+              ]
+            }
+          ].map((course, index) => (
+            <motion.div
+              key={index}
+              className={`course-card ${
+                course.featured ? 'featured' : ''
+              }`}
+              variants={fadeInUp}
+              whileHover={{ y: -12 }}
+            >
+              {course.featured && (
+                <div className="badge">Most Popular</div>
+              )}
 
-          <motion.div className="course-card featured" variants={fadeInUp} whileHover={{ y: -10 }}>
-            <div className="badge">Most Popular</div>
-            <div className="course-icon">🏥</div>
-            <h3>NEET Preparation</h3>
-            <p>Comprehensive medical entrance coaching with biology emphasis and expert faculty</p>
-            <ul className="course-features">
-              <li>Biology & Chemistry focus</li>
-              <li>Regular assessments</li>
-              <li>Previous year analysis</li>
-            </ul>
-            <Link to="/courses" className="course-link">Learn More →</Link>
-          </motion.div>
+              <div className="course-icon">{course.icon}</div>
 
-          <motion.div className="course-card" variants={fadeInUp} whileHover={{ y: -10 }}>
-            <div className="course-icon">📚</div>
-            <h3>Board Exams (10th & 12th)</h3>
-            <p>State and CBSE board exam preparation with concept clarity and practice</p>
-            <ul className="course-features">
-              <li>CBSE & State boards</li>
-              <li>All subjects covered</li>
-              <li>Regular tests & feedback</li>
-            </ul>
-            <Link to="/courses" className="course-link">Learn More →</Link>
-          </motion.div>
+              <h3>{course.title}</h3>
+
+              <p>{course.desc}</p>
+
+              <ul className="course-features">
+                {course.features.map((feature, i) => (
+                  <li key={i}>{feature}</li>
+                ))}
+              </ul>
+
+              <Link to="/courses" className="course-link">
+                Learn More →
+              </Link>
+            </motion.div>
+          ))}
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className="view-all"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <Link to="/courses" className="btn-secondary">View All Courses</Link>
+          <Link to="/courses" className="btn-secondary">
+            View All Courses
+          </Link>
         </motion.div>
       </section>
     </>
